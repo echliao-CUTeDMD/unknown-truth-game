@@ -1,0 +1,13 @@
+{
+  "name": "unknown-truth-game",
+  "version": "0.5.0",
+  "private": true,
+  "description": "未知的全貌：三個核心推理解謎與敘事互動 HTML 雛形",
+  "scripts": {
+    "build": "node scripts/build.cjs",
+    "check": "node --check src/reasoning-core.js && node --check src/difficulty.js && node --check scripts/build.cjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

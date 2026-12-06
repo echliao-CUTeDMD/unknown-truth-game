@@ -1,0 +1,14 @@
+const fs=require('node:fs');
+const path=require('node:path');
+const dir=path.join(__dirname,'../src/');
+let evidence=fs.readFileSync(dir+'evidence-v2.html','utf8');
+evidence=evidence.replace("phase(3);$('#summary')","window.parent.postMessage({type:'unknown-evidence-complete'},'*');phase(3);$('#summary')");
+evidence=evidence.replace('此雛形到此結束；下一層尚未製作。','本房間調查完成，請使用外層頁面的「用鑰匙打開案件記憶」繼續故事。');
+evidence=evidence.replace('下一層的信件，將提供新的觀察角度。','接下來的信件，將提供新的觀察角度。');
+let shell=fs.readFileSync(dir+'story-shell.html','utf8');
+const core=fs.readFileSync(dir+'reasoning-core.js','utf8');
+shell=shell.replace('</style>','.grid>*{min-width:0}.control select{width:100%;max-width:100%;min-width:0}input[type=checkbox]{accent-color:var(--gold);margin-right:8px}</style>');
+const difficulty=fs.readFileSync(dir+'difficulty.js','utf8');
+shell=shell.replace('function init(){state=',()=>core+'\n'+difficulty+'\nfunction init(){state=');
+fs.writeFileSync(path.join(__dirname,'../index.html'),shell.replace('__EVIDENCE_HTML__',JSON.stringify(evidence).replaceAll('<','\\u003c')));
+console.log('Built single-file story prototype');
